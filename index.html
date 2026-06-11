@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Тренды и уровни зрелости AI в SDLC 2026</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="shower/themes/ribbon/styles/styles.css">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./pictures/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./pictures/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./pictures/favicon-16x16.png">
+    <style>
+        .nail-list li {
+            color: #cc0000;
+        }
+        .nail-list li::before {
+            color: #cc0000 !important;
+        }
+
+        .antipattern-list li {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+        .antipattern-list li strong {
+            color: #cc0000;
+        }
+
+        .cost-table th {
+            padding: 10px 14px;
+            text-align: left;
+            background: #000;
+            color: #fff;
+        }
+        .cost-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .cost-table tr:nth-child(even) td {
+            background: rgba(0,0,0,0.04);
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 18px;
+        }
+        .matrix-table th {
+            padding: 10px 10px;
+            background: linear-gradient(90deg, #6f00ff 0%, #000 100%);
+            /*color: #fff;*/
+            text-align: left;
+        }
+        .matrix-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        .matrix-table tr:nth-child(even) td { background: rgba(0,0,0,0.04); }
+        .matrix-table .lvl { font-weight: bold; font-size: 20px; text-align: center; }
+        .matrix-table .focus { background: rgba(111,0,255,0.08) !important; }
+
+        .col-box h3 {
+            font-size: 20px;
+            margin: 0 0 10px;
+            color: #000;
+        }
+        .col-box ul {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .note {
+            font-size: 17px;
+            color: var(--color-grey);
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body class="shower list">
+
+<header class="caption">
+    <h1>Уровни зрелости AI в SDLC 2026</h1>
+</header>
+
+<!-- ========================= TITLE ========================= -->
+<section class="slide slide-first clear">
+    <h2>
+        <span class="main-title">Тренды и уровни зрелости<br>AI в SDLC</span>
+    </h2>
+    <br>
+    <br>
+    <p class="author">Поддубный Иван</p>
+    <p class="company">CTO Вебпрактик</p>
+    <div>
+<!--        <img class="main-smalltech-logo place right top" src="pictures/smalltech.svg" width="250" alt="">-->
+    </div>
+</section>
+
+<!-- ========================= КТО Я ========================= -->
+<section class="slide light">
+    <h2>Кто я</h2>
+    <ol>
+        <li>15+ лет в IT. Прошёл путь fullstack → teamlead → CTO</li>
+        <li>CTO в Вебпрактик (150+)</li>
+        <li>Организатор Ростовского PHP-сообщества и сообщества IT аналитиков</li>
+        <li>1.5 года активно трансформирую процессы SDLC у себя в компании</li>
+    </ol>
+</section>
+
+<section class="slide light">
+    <h2>Программный комитет: </h2>
+    <ul>
+        <li>CTO Conf</li>
+        <li>Agentic Dev Conf</li>
+        <li>TechLead Conf</li>
+        <li>TeamLead Conf</li>
+        <li>Podlodka Crew Conf</li>
+        <li>Пых Conf</li>
+        <li>AI native комитет ontico</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2>AI в Вебпрактик</h2>
+    <ul>
+        <li>100% adoption среди разработчиков уже несколько месяцев</li>
+        <li>Более 80% кода и тестов пишется AI</li>
+        <li>Благодаря SDD подходу генерируем сквозные артефакты инкрементов документации через AI</li>
+        <li>Отдельный юнит Вебпрактик.AI для внедрения в бизнес процессы клиентов</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2>О чем сегодня поговорим</h2>
+    <ul>
+        <li>Про зрелость компаний по преобразовании SDLC/PDLC цикла на AI рельсы</li>
+        <li>Затронем часть ключевых трендов на этом пути</li>
+        <li>Обсудим ряд концепций развития на которые ставят крупнейшие игроки</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2>О чем НЕ говорим в докладе</h2>
+    <ul>
+        <li>Автоматизация и перестройки бизнес процессов на AI рельсы <b>ВНЕ</b> SDLC/PDLC цикла</li>
+    </ul>
+</section>
+
+<!-- ========================= ПРОБЛЕМАТИКА ========================= -->
+<section class="slide light">
+    <h2>Ландшафт сегодня</h2>
+    <div style="display: flex; align-items: center; gap: 0; margin: 20px 0 10px; font-size: 19px;">
+        <div style="text-align:center; width:180px; padding:16px 10px; background:#f0f0f0; border-radius:6px 0 0 6px;">
+            <div style="font-size:32px;">😴</div>
+            <div style="margin-top:6px; font-weight:bold;">Только на старте</div>
+            <div style="font-size:15px; color:#666; margin-top:4px;">Чат, copy-paste,<br>нет системы</div>
+        </div>
+        <div style="flex:1; height:4px; background: linear-gradient(90deg, #ccc 0%, #6f00ff 100%);"></div>
+        <div style="text-align:center; width:180px; padding:16px 10px; background: rgba(111,0,255,0.1); border-radius:0 6px 6px 0;">
+            <div style="font-size:32px;">🚀</div>
+            <div style="margin-top:6px; font-weight:bold;">Уже в космосе</div>
+            <div style="font-size:15px; color:#666; margin-top:4px;">Агенты, облако, высокая автономность без HITL</div>
+        </div>
+    </div>
+</section>
+
+<section class="slide light">
+    <h2>Проблематика</h2>
+    <ul>
+        <li>Большая неоднородность ландшафта. Лидеры отрываются еще сильнее, некоторые еще не начинали.</li>
+        <li>Сильно разные способы решения одних и тех же проблем</li>
+        <li>Много информационного шума</li>
+    </ul>
+</section>
+
+<!-- ========================= SECTION: ПРОБЛЕМА ========================= -->
+<!--<section class="slide section">-->
+<!--    <h2 class="shout">Проблема: AI внедряют в каждый цех отдельно</h2>-->
+<!--</section>-->
+
+<!--<section class="slide light">-->
+<!--    <h2>Три цели этого доклада</h2>-->
+<!--    <ol>-->
+<!--        <li>Показать, что за локальным L2 существует L3 — и он гораздо ближе к настоящей автономности</li>-->
+<!--        <li>Объяснить, почему путь «каждый цех сам» ведёт в тупик</li>-->
+<!--        <li>Дать конкретные рекомендации для перехода L2 → L3</li>-->
+<!--    </ol>-->
+<!--    <div class="highlight-box">-->
+<!--        Остановиться на L2 — это выбор. Но он должен быть <b>осознанным</b>.-->
+<!--    </div>-->
+<!--</section>-->
+
+<!-- ========================= SECTION: МАТРИЦА ========================= -->
+<section class="slide section">
+    <h2 class="shout">Матрица зрелости AI в SDLC 2026</h2>
+</section>
+
+<section class="slide light">
+    <h2>Модель зрелости можно строить по разным осям</h2>
+    <ul>
+        <li>Gartner AI Maturity Model</li>
+        <li>Stanford AI adoption Model</li>
+        <li>Модель процессной и инженерной зрелости</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2>Gartner AI Maturity Model</h2>
+    <ol>
+        <li><b>Awareness</b> — знаем что AI существует</li>
+        <li><b>Active</b> — эксперименты, пилоты</li>
+        <li><b>Operational</b> — AI в продакшене</li>
+        <li><b>Systemic</b> — AI интегрирован в процессы</li>
+        <li><b>Transformational</b> — AI меняет бизнес-модель</li>
+    </ol>
+    <p style="font-size: 18px; color: var(--color-grey);">*Фокус на бизнес-трансформации</p>
+</section>
+
+<section class="slide light">
+    <h2>Stanford AI Adoption Model</h2>
+    <table style="font-size: 18px; width: 100%; border-collapse: collapse; margin: 10px 0 0;">
+        <tr style="background: linear-gradient(90deg, #6f00ff 0%, #000 100%); color: white;">
+            <th style="padding: 12px 8px; text-align: center; width: 50px;">Ур.</th>
+            <th style="padding: 12px; text-align: left; width: 200px;">Название</th>
+            <th style="padding: 12px; text-align: left;">Описание</th>
+        </tr>
+        <tr style="background: rgba(0,0,0,0.03);">
+            <td style="padding: 10px 8px; text-align: center; border-bottom: 1px solid #ddd;"><b>L0</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;"><b>Без AI</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">Инженеры пишут код самостоятельно, AI не используется</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px 8px; text-align: center; border-bottom: 1px solid #ddd;"><b>L1</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;"><b>Точечное использование</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">Личная инициатива. AI локально, в кодовой базе не отражается</td>
+        </tr>
+        <tr style="background: rgba(0,0,0,0.03);">
+            <td style="padding: 10px 8px; text-align: center; border-bottom: 1px solid #ddd;"><b>L2</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;"><b>Систематизированное</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">Командный уровень. Промпты и правила версионируются</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px 8px; text-align: center; border-bottom: 1px solid #ddd;"><b>L3</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;"><b>Агентная поддержка</b></td>
+            <td style="padding: 10px; border-bottom: 1px solid #ddd;">AI выполняет задачи. Скрипты и агенты в репозитории</td>
+        </tr>
+        <tr style="background: rgba(0,0,0,0.03);">
+            <td style="padding: 10px 8px; text-align: center;"><b>L4</b></td>
+            <td style="padding: 10px;"><b>Оркестрированная агентность</b></td>
+            <td style="padding: 10px;">AI управляет процессом. Пайплайны из нескольких AI</td>
+        </tr>
+    </table>
+</section>
+
+
+<section class="slide light">
+    <h2>Модель процессной и инженерной зрелости</h2>
+    <ul>
+        <li>Основная ось: уровень автономности</li>
+        <li>Ориентированна на процесс</li>
+        <li>Сильно связанна с инженерным уровнем</li>
+        <li>Должна помогать осмысленно принимать архитектурные решения на каждом уровне</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2>0 уровень: классический процесс без AI</h2>
+    <img class="cover" src="pictures/process-classic.drawio.svg" alt="">
+</section>
+
+<section class="slide light">
+    <h2>1 уровень: чат как внешний помощник сотрудника</h2>
+    <img class="cover" src="pictures/process-chat.drawio.svg" alt="">
+</section>
+
+<section class="slide light">
+    <h2>2 уровень: локальные агенты</h2>
+    <img class="cover" src="pictures/process-agent.drawio.svg" alt="">
+</section>
+
+<section class="slide light">
+    <h2>2 уровень: локальные агенты</h2>
+    <ul>
+        <li>Claude Code, Codex</li>
+        <li>Метафора: усиливаем роли, давая экзоскелет</li>
+        <li>Человек отвечает за результат под ключ</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2>3 уровень: ai-native, agent-first, background-agents, cloud runtime</h2>
+    <img class="cover" src="pictures/process-background.drawio.svg" alt="">
+</section>
+
+<section class="slide light">
+    <h2>3 уровень: ai-native, agent-first, background-agents, cloud runtime</h2>
+    <ul>
+        <li>Ключевое: какие-то блоки или все задачи уже могут решаться без участия человека.</li>
+        <li class="next">В остальных случаях Human-in-the-loop. Человек по требованию.</li>
+        <li class="next">Fallback на 2 уровень на сложных кейсах когда агент не справляется</li>
+        <li class="next">Автономность этого уровня может достигаться только в облаке, когда ты можешь отключать роль, не зависеть от человека и его локального ноутбука.</li>
+        <li class="next">Поток не ограничен локальным рантаймом локальной машины инженера. Запускай сотни решений задач, ограничение в точках ревью.</li>
+        <li class="next">Кейс: доклад на podlodka crew, коллеги за пол года еще в конце 2025 года делали 70% задач на background агентах, 30% fallback на 2 уровень</li>
+    </ul>
+</section>
+
+
+<section class="slide light " >
+    <h2>Epam 2 & 3 levels</h2>
+    <img src="pictures/epam-levels.png" class="" alt="">
+</section>
+
+<section class="slide light">
+    <h2>4 уровень: полная автономность, e2e решение</h2>
+    <img width="900" class="cover" src="pictures/process-e2e.drawio.svg" alt="">
+</section>
+
+<section class="slide light">
+    <h2>4 уровень: полная автономность, e2e решение</h2>
+    <ul>
+        <li>Метафора: темная фабрика</li>
+        <li>Некоторые компании говорят о том что этого достигли, но в массе это скорее ориентир, чем частый кейс</li>
+    </ul>
+</section>
+
+<section class="slide darc clear" style="background: #000">
+<!--    <h2>Метафора фабрики</h2>-->
+    <img src="pictures/fabrica.png" class="cover" alt="">
+</section>
+
+<section class="slide light">
+    <h2>2 вида "фабрик"</h2>
+    <ul>
+        <li>Собранные одиночками на коленках harness, без eval (тесты агентских систем) и сложной инженерии, на небольших проектах</li>
+        <li>Промышленные системы включающие в себя
+            <ul>
+                <li>Покрытие всех операций eval'ами всех агентских операций</li>
+                <li>Системы guardrails</li>
+                <li>Системы управления экономикой, ресурсами</li>
+                <li>Системы observabilty</li>
+                <li>Action Policy стратегии и HITL</li>
+                <li>Платформа</li>
+            </ul>
+        </li>
+    </ul>
+</section>
+
+
+<section class="slide section">
+    <h2 class="shout">Стратегическое решение 2 и 3 уровень. <br>& or vs</h2>
+</section>
+
+<section class="slide light">
+    <h2 class="">Можно ли остановится на 2ом уровне?</h2>
+    <ul>
+        <li>Да, на 2ом уровне (локальные агенты) можно дойти до высокого уровня автономности</li>
+        <li>Но есть потолок: фабрика не сможет работать сама. Нужен ноутбук инженера который ее будет запускать руками.</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2 class="">2 (локальные агенты) и 3 (cloud агенты): развиваем параллельно</h2>
+    <ul>
+        <li>Подавляющее большинство сейчас развивает 2 уровень</li>
+        <li>3 уровень можно развивать параллельно, вынося часть операций в облако.</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2 class="">Можно ли перепрыгнуть?</h2>
+    <ul>
+        <li class="">В большинстве случаев нет, слишком высокие риски
+            <ul>
+                <li>Отсутствие навыка работы с агентами у ролей</li>
+                <li>Не так просто довести 100% задач, самые сложные проще решить через fallback</li>
+            </ul>
+        </li>
+    </ul>
+</section>
+
+<section class="slide section">
+    <h2 class="shout">Концепции</h2>
+</section>
+
+<section class="slide clear" style="background: #000">
+    <img src="pictures/ai-disrupt-pdlc.png" alt="" class="cover">
+</section>
+
+<section class="slide clear" style="background: #000">
+    <img src="pictures/qr-code-disrupt.svg" alt="" class="cover">
+</section>
+
+
+
+<section class="slide section">
+    <h2 class="shout">Как будут выглядеть команды в будущем</h2>
+</section>
+
+<section class="slide clear" style="background: #000">
+    <img src="pictures/ai-sdlc.png" alt="" class="cover">
+</section>
+
+<section class="slide clear">
+    <img src="pictures/tiny-teams.png" alt="" class="cover">
+</section>
+
+<section class="slide clear">
+    <h2>Модель сбера по новым ролям</h2>
+    <ul>
+        <li>Product Engineer</li>
+        <li>Platform Engineer</li>
+        <li>AI Architect</li>
+        <li>Forward-Deployed Engineer</li>
+    </ul>
+    <b>AI фабрика</b>
+</section>
+
+<section class="slide clear">
+    <h2>Будущее классических узких ролей в прежнем количестве под вопросом</h2>
+    <ul>
+        <li>Помимо сигналов от сбера и тбанк</li>
+        <li>Желтый банк полностью остановил найм узких ролей</li>
+        <li>Есть компании которые начали нанимать только фуллстек или гибридные роли</li>
+    </ul>
+</section>
+
+
+<section class="slide clear">
+    <h2>Ключевой вопрос</h2>
+    <ul>
+        <li>Где взять универсальных инженеров</li>
+    </ul>
+</section>
+
+<section class="slide section">
+    <h2 class="shout">Сквозной Spec Driven Development</h2>
+</section>
+
+<section class="slide light">
+    <h2 class="">Типовая ошибка внедрения AI</h2>
+    <ul>
+        <li>Внедрять агентов 2/3 уровня в каждую роль без синхронизации</li>
+        <li class="next">Чревато дублирующими и мешающими для объединения решениями</li>
+        <li>Наш опыт проектирования</li>
+    </ul>
+</section>
+
+<section class="slide light">
+    <h2 class="">Правильное решение: СКВОЗНОЙ(!!!) SDD</h2>
+    <ul>
+        <li>Берем готовый sdd фреймворк (например openspec) или (зачем то) пишем свой</li>
+        <li class="next">Настраиваем на свои процессы (он гибок!)</li>
+        <li class="next">Аналитик генерирует спеку агентом</li>
+        <li class="next">Разработчик генерирует ADR/plan агентом</li>
+        <li class="next">Разработчик запускает apply агентом</li>
+        <li class="next">Разработчик/тестировщик генерирует тесты</li>
+        <li class="next">Все в одном общем флоу с общим контекстом!</li>
+    </ul>
+</section>
+
+<section class="slide section">
+    <h2 class="shout">Еще несколько важных концепций</h2>
+</section>
+
+
+<section class="slide clear">
+    <img  style="width: 800px;" src="pictures/2petel-model.png" alt="">
+</section>
+
+<section class="slide clear">
+    <img class="cover" src="pictures/platform.png" alt="">
+</section>
+
+<section class="slide clear">
+    <h2>Культура evals инженерии</h2>
+    <img style="width: 900px;" src="pictures/evals.png" alt="">
+</section>
+
+
+<!-- ========================= FINAL ========================= -->
+<section class="slide slide-final clear">
+    <h2 style="font-size: 45px;">Спасибо!</h2>
+    <br>
+    <div style="line-height: 130%; font-size: 25px;"><b>Поддубный Иван</b></div>
+    <div style="line-height: 130%;">CTO Вебпрактик</div>
+
+    <img
+        style="margin-right: 30px; margin-top: 25px;"
+        class="place top right"
+        src="pictures/qr-techlead-stream.png"
+        width="250"
+        alt="">
+
+</section>
+
+<footer class="badge">
+    <a href="https://github.com/north-leshiy/rag-techlead">Fork me on GitHub</a>
+</footer>
+
+<div class="progress"></div>
+<script src="shower/shower.js"></script>
+</body>
+</html>
